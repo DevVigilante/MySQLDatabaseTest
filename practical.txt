@@ -1,0 +1,28 @@
+USE DevKumar;
+
+SELECT CURDATE();
+SELECT NOW();
+SELECT DATE_FORMAT(hiredate, '%d-%m-%Y') FROM empl;
+
+SELECT AVG(sal) FROM empl;
+SELECT MIN(sal) FROM empl;
+SELECT MAX(sal) FROM empl;
+
+SELECT deptno, AVG(sal) FROM empl GROUP BY deptno;
+SELECT deptno, MIN(sal), MAX(sal) FROM empl GROUP BY deptno;
+
+CREATE TABLE dept (
+    deptno INT PRIMARY KEY,
+    dname VARCHAR(30)
+);
+
+INSERT INTO dept VALUES (10, 'ACCOUNTING');
+INSERT INTO dept VALUES (20, 'RESEARCH');
+INSERT INTO dept VALUES (30, 'SALES');
+
+SELECT e.empno, e.ename, e.job, d.dname
+FROM empl e
+JOIN dept d ON e.deptno = d.deptno;
+
+SELECT SUBSTRING(ename, 1, 3) FROM empl;
+SELECT CONCAT(ename, ' earns ', sal) FROM empl;
